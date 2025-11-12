@@ -15,70 +15,17 @@ A Python package for distributed workload processing with visual progress tracki
 
 ### From GitHub
 ```bash
-pip install git+https://github.com/yourusername/distributed-workload.git
+pip install git+https://github.com/mannu691/orchestrator-py.git
 ```
 
 ### From source
 ```bash
-git clone https://github.com/yourusername/distributed-workload.git
-cd distributed-workload
+git clone https://github.com/mannu691/orchestrator-py.git
+cd orchestrator-py
 pip install -e .
 ```
+## Server
 
-## Quick Start
-
-### Start a Server
-```bash
-dw-server --id my_job --workload-size 100 --persist --order forward
-```
-
-### Start Clients
-```bash
-# Terminal 1
-dw-client --name Worker-1 --handler search
-
-# Terminal 2
-dw-client --name Worker-2 --handler search
-
-# Terminal 3
-dw-client --name Worker-3 --handler search
-```
-
-## Usage
-
-### Server Options
-```bash
-dw-server --help
-```
-
-**Required:**
-- `--id`: Server ID (used for persistence filename)
-
-**Optional:**
-- `--host`: Server host (default: localhost)
-- `--port`: Server port (default: 8765)
-- `--order`: Work order: forward, reverse, random (default: forward)
-- `--seed`: Random seed for random order
-- `--heartbeat`: Heartbeat timeout in seconds
-- `--retries`: Max retry attempts (default: 3)
-- `--persist`: Enable progress persistence
-- `--workload-size`: Number of work units (default: 10)
-- `--chunk-size`: Size of each chunk (default: 1000)
-
-### Client Options
-```bash
-dw-client --help
-```
-
-- `--server`: Server URL (default: ws://localhost:8765)
-- `--name`: Client name for identification
-- `--handler`: Handler type: search, sum, primes (default: search)
-- `--verbose`: Enable verbose logging
-- `--debug`: Enable debug mode
-
-## Programming API
-
-### Custom Server
 ```python
 from distributed_workload import Server, OrderType
 
@@ -103,7 +50,7 @@ import asyncio
 asyncio.run(server.start(host="0.0.0.0", port=8765))
 ```
 
-### Custom Client
+## Client
 ```python
 from distributed_workload import Client
 import asyncio
@@ -130,11 +77,5 @@ client = Client(
 # Run client
 asyncio.run(client.run())
 ```
-
-## Examples
-
-See the `examples/` directory for custom handler implementations.
-
-## License
 
 MIT License - see LICENSE file for details
